@@ -1,0 +1,6 @@
+{
+  "name": "MOM편할지도",
+  "description": "어린이와 보호자를 위한 서울어린이대공원 맞춤 동선 제공 AI 폭염안전 지도 서비스",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

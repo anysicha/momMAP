@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans KR", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: #197A67;
+  --color-brand-deep: #11584C;
+  --color-brand-light: #E8F6F1;
+  --color-brand-sky: #EDF8FB;
+  --color-brand-yellow: #F6C85F;
+  --color-brand-orange: #F28C3C;
+  --color-brand-red: #D84A4A;
+  --color-brand-text: #1D2A28;
+  --color-brand-subtext: #687773;
+  --color-brand-bg: #F7FAF9;
+}
+
+body {
+  background-color: #F7FAF9;
+  color: #1D2A28;
+  font-family: var(--font-sans);
+}
+
+/* Scrollbar styling for a cleaner look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(25, 122, 103, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(25, 122, 103, 0.4);
+}
+
