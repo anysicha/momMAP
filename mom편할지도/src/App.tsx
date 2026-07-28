@@ -97,6 +97,8 @@ export default function App() {
       setWeather(liveWeather);
     }
     loadData();
+    const intervalId = setInterval(loadData, 10 * 60 * 1000); // 10분마다 갱신
+    return () => clearInterval(intervalId);
   }, []);
 
   // Custom navigation push/pop to preserve user steps
@@ -269,7 +271,7 @@ export default function App() {
           <div className="bg-[#11584C] text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
             <div className="relative z-10">
               <h3 className="text-xs font-bold text-white/60 uppercase tracking-wider mb-2">실시간 날씨 정보</h3>
-              <div className="text-4xl font-light mb-1">{weather.temperature}<span className="text-xl">℃</span></div>
+              <div className="text-4xl font-light mb-1">{weather.temp}<span className="text-xl">℃</span></div>
               <div className="text-sm font-medium mb-4">체감온도 {weather.sensoryTemp}℃ · 습도 {weather.humidity}%</div>
               <div className="p-3 bg-white/10 rounded-xl text-xs leading-relaxed">
                 "오늘 오후는 지표면 열기가 매우 강합니다. 가급적 그늘길과 실내 전시관 위주의 동선을 권장합니다."

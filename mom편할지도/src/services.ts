@@ -8,8 +8,14 @@ import { Facility, Route, UserPreferences, WeatherData, BriefingInfo } from './t
 
 export const weatherService = {
   getLiveWeather: async (): Promise<WeatherData> => {
-    // Return live simulated weather matching the current requirement
-    return { ...mockWeatherData };
+    try {
+      const res = await fetch('/api/weather');
+      if (!res.ok) throw new Error(`weather proxy responded ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      console.error('실시간 기상 데이터를 불러오지 못해 임시 데이터로 대체합니다:', err);
+      return { ...mockWeatherData };
+    }
   },
 };
 
